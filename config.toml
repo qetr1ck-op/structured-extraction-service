@@ -1,0 +1,30 @@
+timeout = 60
+max_retries = 2
+prompt_versions = ["v1", "v2"]
+
+[models.local]
+name = "llama3.1:8b"
+base_url = "http://localhost:11434/v1"
+api_key_env = ""
+price_per_1m = [0.0, 0.0]
+
+[models.mamay]
+name = "hf.co/INSAIT-Institute/MamayLM-Gemma-3-12B-IT-v2.0-GGUF"
+base_url = "http://localhost:11434/v1"
+api_key_env = ""
+price_per_1m = [0.0, 0.0]
+prompt_versions = ["v2"]
+
+[models.provider]
+name = "openai/gpt-4o-mini"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+price_per_1m = [0.15, 0.60]
+
+[sampling.greedy]
+temperature = 0.0
+top_p = 1.0
+
+[sampling.warm]
+temperature = 0.7
+top_p = 0.9
